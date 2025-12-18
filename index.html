@@ -1,18 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3D Voronoi Newsprint Landscape</title>
-   <link rel="icon" href="news.ico" type="image/x-icon">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
-            --room-width: 1000px;
-            --room-height: 700px;
-            --room-depth: 1800px;
+            --room-width: 1200px;
+            --room-height: 800px;
+            --room-depth: 2500px; 
             --paper-color: #f4f1ea;
             --ink-color: #222222;
             --bg-color: #e8e4d9; 
@@ -46,7 +44,7 @@
             width: var(--room-width);
             height: var(--room-height);
             transform-style: preserve-3d;
-            transform: translateZ(-300px) rotateX(-15deg) rotateY(10deg);
+            transform: translateZ(-400px) rotateX(-12deg) rotateY(8deg);
         }
 
         .surface {
@@ -58,37 +56,37 @@
         }
 
         .back-wall {
-            width: calc(var(--room-width) * 1.8);
-            height: calc(var(--room-height) * 2.5);
-            left: -40%;
-            top: -75%;
+            width: calc(var(--room-width) * 2.5);
+            height: calc(var(--room-height) * 3.5);
+            left: -75%;
+            top: -100%;
             transform: translateZ(calc(var(--room-depth) * -1));
         }
 
         .floor {
-            width: calc(var(--room-width) * 2);
+            width: calc(var(--room-width) * 3);
             height: var(--room-depth);
-            left: -50%;
-            bottom: -10%;
+            left: -100%;
+            bottom: -20%; 
             transform-origin: bottom;
             transform: rotateX(90deg);
         }
 
         .left-wall {
             width: var(--room-depth);
-            height: calc(var(--room-height) * 2.5);
+            height: calc(var(--room-height) * 3.5);
             left: -10%;
-            top: -75%;
+            top: -100%;
             transform-origin: left;
             transform: rotateY(90deg);
         }
 
         .sky-sketches {
             position: absolute;
-            width: 4000px; 
-            height: 3000px;
-            right: -150%;
-            top: -150%;
+            width: 8000px; 
+            height: 5000px;
+            right: -300%;
+            top: -200%;
             transform: translateZ(calc(var(--room-depth) * -1.02)); 
             pointer-events: auto;
             filter: url(#squiggly);
@@ -103,10 +101,10 @@
         }
 
         .news-cell {
-            padding: 12px;
+            padding: 8px;
             color: var(--ink-color);
-            font-size: 11px;
-            line-height: 1.2;
+            font-size: 10px;
+            line-height: 1.1;
             text-align: justify;
             background: var(--paper-color);
             height: 100%;
@@ -116,31 +114,30 @@
 
         .news-headline {
             font-weight: 900;
-            font-size: 26px;
+            font-size: 24px;
             text-transform: uppercase;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             display: block;
             border-bottom: 2px solid #000;
-            letter-spacing: -1.5px;
-            line-height: 0.9;
+            letter-spacing: -1.2px;
+            line-height: 0.85;
         }
 
         .cell-border {
             fill: none;
             stroke: var(--ink-color);
             stroke-width: 0.3;
-            opacity: 0.2;
+            opacity: 0.15;
             vector-effect: non-scaling-stroke;
         }
 
-        /* Fixed Texture Overlay - Using local SVG instead of external PNG */
         .texture-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none;
             z-index: 1000;
             opacity: 0.4;
-            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
             mix-blend-mode: overlay;
         }
 
@@ -169,9 +166,9 @@
 
         @keyframes vibrate {
             0% { transform: translate(0, 0); }
-            25% { transform: translate(2px, -2.5px); }
-            50% { transform: translate(-2.5px, 2px); }
-            75% { transform: translate(2px, 2.5px); }
+            25% { transform: translate(1px, -1.5px); }
+            50% { transform: translate(-1.5px, 1px); }
+            75% { transform: translate(1px, 1.5px); }
             100% { transform: translate(0, 0); }
         }
 
@@ -258,7 +255,6 @@
 </head>
 <body id="capture-target">
 
-    <!-- Pattern is now fully embedded in code -->
     <div class="texture-overlay"></div>
 
     <div class="description-label" id="desc-label">
@@ -282,7 +278,7 @@
             <div class="surface floor" id="floor"></div>
             <div class="surface left-wall" id="left-wall"></div>
             <div class="sky-sketches" id="sky-sketches">
-                <svg id="sky-svg" viewBox="0 0 4000 3000"></svg>
+                <svg id="sky-svg" viewBox="0 0 8000 5000"></svg>
             </div>
             <div class="surface back-wall" id="back-wall"></div>
             <div id="inner-word-layer" style="position:absolute; width:100%; height:100%; pointer-events:none; transform-style: preserve-3d;"></div>
@@ -293,7 +289,7 @@
         <defs>
             <filter id="squiggly">
                 <feTurbulence type="fractalNoise" id="turbulence" baseFrequency="0.02" numOctaves="3" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
             </filter>
         </defs>
     </svg>
@@ -338,11 +334,12 @@
         }
 
         const config = {
-            pointsPerSurface: 50,
+            pointsPerSurface: 100, // Restored higher density for newsprint feel
             headlines: [
                 "COLLAGES & SCRAPS", "THE NEW HORIZON", "URBAN SHIFTS", 
                 "DAILY OBSERVER", "STRUCTURAL TRUTH", "GEOMETRIC VOID", 
-                "MARKET TRENDS", "EDITORIAL: PAPER", "BREAKING NEWS"
+                "MARKET TRENDS", "EDITORIAL: PAPER", "BREAKING NEWS",
+                "FINANCIAL ECHO", "VOID INDEX", "FRAGMENTED ARCHIVE"
             ],
             scrapWords: [
                 "VOID", "§", "404", "ERR", "¶", "INDEX", "X", "---", "00", "!", 
@@ -351,11 +348,12 @@
                 "VOL", "Hz", "FREQ", "CLIP", "PAGE 7", "REPRINT", "INDEX_v1", "---",
                 "///", "::", "{ }", ">>", "END", "STOP", "GO", "WAIT", "LOOP", "BIT"
             ],
-            dummyText: "In the architecture of paper, we find hills made of text and valleys of blank margins. Every scrap is a choice, every tear a new boundary. The world is composed of headlines and half-remembered stories. ".repeat(10)
+            dummyText: "In the architecture of paper, we find hills made of text and valleys of blank margins. Every scrap is a choice, every tear a new boundary. The world is composed of headlines and half-remembered stories. ".repeat(20)
         };
 
         function spawnWord() {
             const layer = document.getElementById('inner-word-layer');
+            if (!layer) return;
             const word = document.createElement('div');
             word.className = 'floating-word';
             word.innerText = config.scrapWords[Math.floor(Math.random() * config.scrapWords.length)];
@@ -363,7 +361,7 @@
             const fontSize = Math.floor(Math.random() * 20) + 12;
             const x = Math.random() * 100;
             const y = Math.random() * 100;
-            const z = Math.random() * 1000 - 500; 
+            const z = Math.random() * 1200 - 600; 
             const rotation = (Math.random() - 0.5) * 60;
 
             word.style.setProperty('--z-depth', `${z}px`);
@@ -385,10 +383,8 @@
             const label = document.getElementById('desc-label');
             const overlay = document.querySelector('.texture-overlay');
             
-            // Hide UI during capture
-            label.style.opacity = '0';
-            // Also temporarily remove blend mode as html2canvas struggles with it
-            if(overlay) overlay.style.display = 'none';
+            if (label) label.style.opacity = '0';
+            if (overlay) overlay.style.display = 'none';
 
             html2canvas(target, {
                 useCORS: true,
@@ -401,19 +397,21 @@
                 link.download = 'newspaper-collage-scape.png';
                 link.href = canvas.toDataURL('image/png');
                 link.click();
-                label.style.opacity = '1';
-                if(overlay) overlay.style.display = 'block';
+                if (label) label.style.opacity = '1';
+                if (overlay) overlay.style.display = 'block';
             }).catch(err => {
                 console.error("Screenshot error:", err);
-                label.style.opacity = '1';
-                if(overlay) overlay.style.display = 'block';
+                if (label) label.style.opacity = '1';
+                if (overlay) overlay.style.display = 'block';
             });
         }
 
         function drawOrganicVoronoi(elementId) {
             const container = d3.select(`#${elementId}`);
-            const width = container.node().clientWidth;
-            const height = container.node().clientHeight;
+            const node = container.node();
+            if (!node) return;
+            const width = node.clientWidth;
+            const height = node.clientHeight;
             
             const svg = container.append("svg").attr("viewBox", `0 0 ${width} ${height}`);
             const defs = svg.append("defs");
@@ -434,8 +432,8 @@
                 const polygon = voronoi.cellPolygon(i);
                 if (!polygon) continue;
                 const tornPolygon = polygon.map(p => [
-                    p[0] + (Math.random() - 0.5) * 18,
-                    p[1] + (Math.random() - 0.5) * 18
+                    p[0] + (Math.random() - 0.5) * 20, 
+                    p[1] + (Math.random() - 0.5) * 20
                 ]);
 
                 const clipId = `clip-${elementId}-${i}`;
@@ -456,13 +454,13 @@
                 const div = fo.append("xhtml:div").attr("class", "news-cell");
                 const scale = 0.8 + (minY / height) * 0.5;
 
-                if (Math.random() > 0.6) {
+                if (Math.random() > 0.5) {
                     div.append("span").attr("class", "news-headline")
-                        .style("font-size", `${18 * scale}px`)
+                        .style("font-size", `${16 * scale}px`)
                         .text(config.headlines[Math.floor(Math.random() * config.headlines.length)]);
                 }
 
-                div.append("p").style("margin", "0").style("font-size", `${10 * scale}px`).text(config.dummyText);
+                div.append("p").style("margin", "0").style("font-size", `${9 * scale}px`).text(config.dummyText);
                 svg.append("path").attr("class", "cell-border").attr("d", `M${tornPolygon.join("L")}Z`);
             }
         }
@@ -470,43 +468,36 @@
         const waves = [];
         function createSkySketches() {
             const svg = d3.select("#sky-svg");
+            if (svg.empty()) return;
             svg.selectAll("*").remove();
             waves.length = 0;
             
-            const rowCount = 45;
+            const rowCount = 75; 
             for(let i=0; i<rowCount; i++) {
                 const waveData = {
                     id: i,
-                    yBase: 100 + (i * 65) + (Math.random() * 20),
-                    xOffset: Math.random() * 200,
-                    amplitude: 20 + Math.random() * 50,
-                    frequency: 0.001 + Math.random() * 0.003,
-                    speed: 0.01 + Math.random() * 0.02,
+                    yBase: -200 + (i * 75) + (Math.random() * 40),
+                    xOffset: Math.random() * 500,
+                    amplitude: 30 + Math.random() * 50,
+                    frequency: 0.0006 + Math.random() * 0.0015,
+                    speed: 0.004 + Math.random() * 0.01,
                     phase: Math.random() * Math.PI * 2,
-                    length: 4200, 
-                    strokeWidth: 2 + Math.random() * 8,
+                    length: 8500, 
+                    strokeWidth: 2 + Math.random() * 7,
                     freq: [146, 164, 196, 220, 246, 293, 329, 392, 440, 493, 587, 659][i % 12]
                 };
 
                 const group = svg.append("g");
-                
-                const hitArea = group.append("path")
-                    .attr("class", "hit-area");
-                    
-                const path = group.append("path")
-                    .attr("class", "stream-line")
-                    .style("stroke-width", waveData.strokeWidth);
+                const hitArea = group.append("path").attr("class", "hit-area");
+                const path = group.append("path").attr("class", "stream-line").style("stroke-width", waveData.strokeWidth);
 
                 const triggerAction = () => {
                     if (path.classed("vibrating")) return;
-                    
                     const randomColor = `hsl(${Math.random() * 360}, 75%, 55%)`;
                     path.style("stroke", randomColor);
                     path.classed("vibrating", true);
-                    
                     playStringSound(waveData.freq);
                     spawnWord(); 
-                    
                     setTimeout(() => {
                         path.classed("vibrating", false);
                         path.style("stroke", null); 
@@ -529,8 +520,9 @@
         function updateWaves() {
             waves.forEach(w => {
                 w.phase += w.speed;
-                let d = `M-100,${w.yBase}`;
-                for(let x = -100; x <= w.length; x += 60) {
+                let d = `M-200,${w.yBase}`;
+                // Optimized step for smoother path calculation
+                for(let x = -200; x <= w.length; x += 120) {
                     const y = w.yBase + Math.sin(x * w.frequency + w.phase) * w.amplitude;
                     d += ` L${x},${y}`;
                 }
@@ -541,30 +533,31 @@
 
         let seed = 0;
         function animateFrame() {
-            seed += 0.05;
+            seed += 0.02; // Slower seed for smoother jitter
             const turb = document.getElementById('turbulence');
             if (turb) {
-                turb.setAttribute('baseFrequency', `${0.02 + Math.sin(seed) * 0.002} ${0.03 + Math.cos(seed) * 0.002}`);
+                // Smoothing the turbulence frequency shift to prevent "flickering"
+                const freq = 0.015 + Math.sin(seed * 0.5) * 0.003;
+                turb.setAttribute('baseFrequency', `${freq} ${freq * 1.5}`);
             }
             updateWaves();
             requestAnimationFrame(animateFrame);
         }
 
         function init() {
-            setTimeout(() => {
-                drawOrganicVoronoi("floor");
-                drawOrganicVoronoi("left-wall");
-                drawOrganicVoronoi("back-wall");
-                createSkySketches();
-                animateFrame();
-            }, 50);
+            drawOrganicVoronoi("floor");
+            drawOrganicVoronoi("left-wall");
+            drawOrganicVoronoi("back-wall");
+            createSkySketches();
+            animateFrame();
         }
 
-        init();
-
-        document.body.onclick = () => {
-            initAudio(); 
-        };
+        window.addEventListener('load', () => {
+            init();
+            document.body.onclick = () => {
+                initAudio(); 
+            };
+        });
     </script>
 </body>
 </html>
